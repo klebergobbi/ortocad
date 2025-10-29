@@ -1,0 +1,507 @@
+/* ==========================================================================
+   DESIGNER DE PALMILHAS - Layout Moderno
+   Inspirado no LutraCAD com funcionalidade mantida
+   ========================================================================== */
+
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL DO DESIGNER
+   ========================================================================== */
+
+.insole-designer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background-secondary);
+}
+
+.insole-designer__header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  border-bottom: var(--border-width) solid var(--color-primary-dark);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-6);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.insole-designer__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+.insole-designer__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-inverse);
+  margin: 0;
+  flex-grow: 1;
+}
+
+.insole-designer__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ==========================================================================
+   LAYOUT DE TRABALHO
+   ========================================================================== */
+
+.insole-designer__workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.insole-designer__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.insole-designer__toolbar {
+  background-color: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-border);
+  padding: var(--space-3) var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.insole-designer__viewport {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  overflow: hidden;
+  height: 85vh;
+  min-height: 600px;
+  max-height: 900px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  margin: var(--space-4);
+}
+
+/* ==========================================================================
+   PAINEL DE CONTROLES
+   ========================================================================== */
+
+.controls-panel {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-4);
+  min-width: 240px;
+  max-width: 280px;
+  z-index: var(--z-design-controls); /* Reduzido para ficar abaixo do header */
+  backdrop-filter: blur(8px);
+}
+
+.controls-panel__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-4) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.controls-panel__section {
+  margin-bottom: var(--space-6);
+}
+
+.controls-panel__section:last-child {
+  margin-bottom: 0;
+}
+
+.controls-panel__section-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  margin: 0 0 var(--space-3) 0;
+}
+
+/* ==========================================================================
+   CONTROLES DE MEDIDAS
+   ========================================================================== */
+
+.measurement-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.measurement-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3);
+  background-color: var(--color-gray-50);
+  border-radius: var(--border-radius-md);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.measurement-toggle__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.measurement-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.measurement-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.measurement-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  transition: var(--transition-colors);
+  background-color: var(--color-surface);
+}
+
+.measurement-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.measurement-input--error {
+  border-color: var(--color-error);
+}
+
+.measurement-help {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-1);
+}
+
+.measurement-error {
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+  margin-top: var(--space-1);
+}
+
+/* ==========================================================================
+   SELETOR DE TIPO DE CALÇADO
+   ========================================================================== */
+
+.shoe-type-selector {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
+.shoe-type-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: var(--transition-colors);
+  text-align: center;
+}
+
+.shoe-type-option:hover {
+  border-color: var(--color-primary-light);
+  background-color: var(--color-primary-light);
+}
+
+.shoe-type-option--active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+/* ==========================================================================
+   SELETOR DE PÉ
+   ========================================================================== */
+
+.foot-selector {
+  display: flex;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+}
+
+.foot-option {
+  flex: 1;
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: none;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: var(--transition-colors);
+  color: var(--color-text-secondary);
+}
+
+.foot-option:hover {
+  background-color: var(--color-gray-50);
+}
+
+.foot-option--active {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.foot-option + .foot-option {
+  border-left: var(--border-width) solid var(--color-border);
+}
+
+/* ==========================================================================
+   SIDEBAR DIREITA
+   ========================================================================== */
+
+.sidebar {
+  width: 400px;
+  background-color: var(--color-surface);
+  border-left: var(--border-width) solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar__header {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background-color: var(--color-gray-50);
+}
+
+.sidebar__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.sidebar__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+
+.sidebar__section {
+  margin-bottom: var(--space-8);
+}
+
+.sidebar__section:last-child {
+  margin-bottom: 0;
+}
+
+.sidebar__section-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-4) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   TOGGLE SWITCH MODERNO
+   ========================================================================== */
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-gray-300);
+  transition: var(--transition-base);
+  border-radius: 24px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--color-surface);
+  transition: var(--transition-base);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+input:checked + .toggle-slider {
+  background-color: var(--color-primary);
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(20px);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 320px;
+  }
+  
+  .controls-panel {
+    min-width: 240px;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .insole-designer__workspace {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    max-height: 40vh;
+    order: 2;
+  }
+  
+  .controls-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: var(--space-4);
+    min-width: auto;
+    max-width: none;
+  }
+  
+  .insole-designer__nav {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  
+  .insole-designer__actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================================
+   LOADING E SKELETON STATES
+   ========================================================================== */
+
+.viewport-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.viewport-loading__spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--border-radius-full);
+  animation: spin 1s linear infinite;
+}
+
+.viewport-loading__text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   ANIMAÇÕES
+   ========================================================================== */
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.sidebar {
+  animation: slideInRight var(--transition-base) ease-out;
+}
+
+/* ==========================================================================
+   ACESSIBILIDADE
+   ========================================================================== */
+
+.controls-panel:focus-within {
+  box-shadow: var(--shadow-xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    animation: none;
+  }
+  
+  .viewport-loading__spinner {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   STATES DE HOVER E FOCUS
+   ========================================================================== */
+
+.controls-panel__section:hover {
+  background-color: var(--color-gray-50);
+  border-radius: var(--border-radius-md);
+  margin: 0 calc(-1 * var(--space-2));
+  padding: var(--space-2);
+}

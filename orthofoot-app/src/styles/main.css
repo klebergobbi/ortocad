@@ -1,0 +1,300 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #2B4A7C;
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.orthofoot-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Toolbar Styles */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(240, 240, 240, 0.95);
+  color: #333;
+  padding: 10px 20px;
+  border-bottom: 2px solid #00D4AA;
+  z-index: 1000;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.toolbar-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2B4A7C;
+}
+
+.toolbar-tools {
+  display: flex;
+  gap: 10px;
+}
+
+.tool-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 16px;
+  position: relative;
+}
+
+.tool-button:hover {
+  background-color: #e0e0e0;
+  border-color: #00D4AA;
+  transform: translateY(-1px);
+}
+
+.tool-button.active {
+  background-color: #00D4AA;
+  border-color: #00D4AA;
+  color: white;
+}
+
+.tool-button .tooltip {
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: white;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.tool-button:hover .tooltip {
+  opacity: 1;
+}
+
+/* 3D Viewer Styles */
+.viewer-3d {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.viewer-3d canvas {
+  display: block;
+  outline: none;
+}
+
+/* Controls Panel */
+.controls-panel {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(240, 240, 240, 0.95);
+  color: #333;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 200px;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.controls-section {
+  margin-bottom: 20px;
+}
+
+.controls-section h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #2B4A7C;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.control-group {
+  margin-bottom: 15px;
+}
+
+.control-label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: #666;
+}
+
+.control-slider {
+  width: 100%;
+  height: 4px;
+  background-color: #ddd;
+  border-radius: 2px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.control-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background-color: #00D4AA;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.control-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background-color: #00D4AA;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+
+/* Coordinate System */
+.coordinate-axes {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 80px;
+  height: 80px;
+  z-index: 100;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 1000;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid #00D4AA;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* View Controls */
+.view-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+
+.view-button {
+  padding: 8px 12px;
+  background-color: rgba(240, 240, 240, 0.95);
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.view-button:hover {
+  background-color: #00D4AA;
+  color: white;
+  border-color: #00D4AA;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .toolbar {
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+  }
+  
+  .toolbar-tools {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .viewer-3d {
+    height: 60vh;
+  }
+  
+  .controls-panel {
+    right: 10px;
+    top: auto;
+    bottom: 10px;
+    transform: none;
+    max-height: 40vh;
+    min-width: 150px;
+  }
+  
+  .view-controls {
+    right: 10px;
+    bottom: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .controls-panel {
+    display: none;
+  }
+  
+  .viewer-3d {
+    height: 50vh;
+  }
+  
+  .tool-button {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+}
+
+/* Utility Classes */
+.hidden {
+  display: none !important;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

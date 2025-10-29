@@ -1,0 +1,313 @@
+/* ==========================================================================
+   LAYOUT ESPECÍFICO - Seções da Dashboard
+   ========================================================================== */
+
+/* ==========================================================================
+   MOBILE MENU
+   ========================================================================== */
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-surface);
+  border-top: var(--border-width) solid var(--color-primary-dark);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-dropdown);
+}
+
+.mobile-menu__content {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mobile-menu__link {
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-radius: var(--border-radius-md);
+  transition: var(--transition-colors);
+}
+
+.mobile-menu__link:hover {
+  background-color: var(--color-gray-100);
+}
+
+/* ==========================================================================
+   FEATURES LIST NOS CARDS
+   ========================================================================== */
+
+.features-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   FEATURES SECTION
+   ========================================================================== */
+
+.features-section {
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-background) 100%);
+  padding: var(--space-20) var(--space-6);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.features-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features-title {
+  text-align: center;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-16);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-8);
+}
+
+.feature-card {
+  background-color: var(--color-surface);
+  padding: var(--space-8);
+  border-radius: var(--border-radius-xl);
+  border: var(--border-width) solid var(--color-border);
+  text-align: center;
+  transition: var(--transition-all);
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary-light);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.feature-card h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.feature-card p {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.main-footer {
+  background-color: var(--color-gray-900);
+  color: var(--color-gray-300);
+  padding: var(--space-16) var(--space-6) var(--space-8);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-8);
+}
+
+.footer-section h4 {
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-4);
+}
+
+.footer-section p {
+  color: var(--color-gray-400);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: var(--space-2);
+}
+
+.footer-section ul li a {
+  color: var(--color-gray-400);
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.footer-section ul li a:hover {
+  color: var(--color-text-inverse);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: var(--space-8);
+  border-top: var(--border-width) solid var(--color-gray-700);
+  text-align: center;
+  color: var(--color-gray-500);
+}
+
+/* ==========================================================================
+   ANIMAÇÕES ESPECÍFICAS
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.module-card {
+  animation: fadeInUp var(--transition-slow) ease-out forwards;
+  opacity: 0;
+}
+
+/* ==========================================================================
+   UTILITÁRIOS RESPONSIVOS
+   ========================================================================== */
+
+.hidden {
+  display: none;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.bg-gray-50 {
+  background-color: var(--color-gray-50);
+}
+
+/* Responsividade com classes utilitárias */
+@media (min-width: 768px) {
+  .md\\:flex {
+    display: flex;
+  }
+  
+  .md\\:hidden {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .features-section {
+    padding: var(--space-12) var(--space-4);
+  }
+  
+  .features-title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-8);
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    text-align: center;
+  }
+  
+  .main-footer {
+    padding: var(--space-12) var(--space-4) var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   MELHORIAS DE ACESSIBILIDADE
+   ========================================================================== */
+
+.module-card:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.feature-card:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduzir movimento para usuários sensíveis */
+@media (prefers-reduced-motion: reduce) {
+  .module-card {
+    animation: none;
+    opacity: 1;
+  }
+  
+  .module-card:hover,
+  .feature-card:hover {
+    transform: none;
+  }
+  
+  * {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   OTIMIZAÇÕES DE PERFORMANCE
+   ========================================================================== */
+
+.module-card,
+.feature-card {
+  will-change: transform;
+}
+
+.module-card:hover,
+.feature-card:hover {
+  will-change: auto;
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+
+@media print {
+  .main-header,
+  .main-footer,
+  .features-section {
+    display: none;
+  }
+  
+  .modules-grid {
+    padding: var(--space-8) 0;
+  }
+  
+  .module-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: var(--border-width) solid var(--color-gray-300);
+  }
+}
